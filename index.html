@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Quotes</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230F1115'/><path d='M30 30h40v10H30zm0 20h40v10H30zm0 20h25v10H30z' fill='%23E5C07B'/></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="container">
+      <div class="logo">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path
+            d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+          />
+        </svg>
+        Daily Quotes
+      </div>
+      <nav>
+        <a href="#quotes">Цитаты</a>
+        <a href="#humor">Юмор</a>
+        <a href="#subscribe" class="nav-btn">Письма с цитатами &rarr;</a>
+      </nav>
+      <button class="mobile-menu-btn">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <span class="section-label">01 / ЦИТАТА МОМЕНТА</span>
+        <div class="quote-mark">“</div>
+        <h1 class="hero-quote" id="heroQuote">
+          Надо любить <em>жизнь</em> больше, чем смысл жизни.
+        </h1>
+        <p class="hero-author" id="heroAuthor">— Фёдор Достоевский</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="fetchRandomHeroQuote()">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3zM6 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3z"
+              />
+            </svg>
+            Ещё цитата
+          </button>
+          <button
+            class="btn btn-icon"
+            onclick="copyText('heroQuote', 'heroAuthor')"
+            title="Скопировать"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path
+                d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+              />
+            </svg>
+          </button>
+        </div>
+        <p class="hero-note">Немного смысла. Немного иронии. Каждый день.</p>
+      </section>
+
+      <section class="wall-section container" id="quotes">
+        <div class="section-header">
+          <div>
+            <span class="section-label">02 / СОБРАНИЕ МЫСЛЕЙ</span>
+            <h2 class="section-title">Цитаты на каждый день</h2>
+          </div>
+          <span class="section-subtitle">Сохраняй то, что откликается.</span>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterQuotes('all', this)">
+            Все
+          </button>
+          <button class="filter-btn" onclick="filterQuotes('motivation', this)">
+            Мотивация
+          </button>
+          <button class="filter-btn" onclick="filterQuotes('irony', this)">
+            Ирония
+          </button>
+          <button class="filter-btn" onclick="filterQuotes('life', this)">
+            Жизнь
+          </button>
+        </div>
+
+        <div class="masonry-grid" id="quotesGrid"></div>
+      </section>
+
+      <section class="humor-section container" id="humor">
+        <div class="humor-content">
+          <div class="humor-left">
+            <span class="section-label">03 / ПАУЗА НА УЛЫБКУ</span>
+            <h2 class="section-title">Разряди<br />обстановку</h2>
+            <p class="humor-desc">
+              Не все мысли должны быть великими.<br />Некоторые могут просто
+              поднять настроение.
+            </p>
+          </div>
+          <div class="humor-right">
+            <div class="chat-header">DAILY QUOTES · сейчас</div>
+            <div class="chat-bubble">
+              <div id="jokeText">
+                — Как вы всё успеваете?<br />— А я ничего не успеваю.<br />— А
+                как же вы так спокойно об этом говорите?<br />— Это я успеваю.
+              </div>
+              <div class="chat-status">Прочитано с улыбкой ✓✓</div>
+            </div>
+            <div class="humor-actions">
+              <button class="btn btn-primary" onclick="fetchJoke()">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                  <line x1="9" y1="9" x2="9.01" y2="9" />
+                  <line x1="15" y1="9" x2="15.01" y2="9" />
+                </svg>
+                Расскажи шутку
+              </button>
+              <button class="btn btn-outline" onclick="shareText('jokeText')">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                  <polyline points="16 6 12 2 8 6" />
+                  <line x1="12" y1="2" x2="12" y2="15" />
+                </svg>
+                Поделиться
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container" id="subscribe">
+      <div class="footer-top">
+        <div class="footer-text">
+          <h3>Подпишись на цитату дня</h3>
+          <p>Одно письмо. Одна мысль. Никакого лишнего шума.</p>
+        </div>
+        <form class="subscribe-form" onsubmit="handleSubscribe(event)">
+          <div class="input-group">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+              />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <input type="email" placeholder="Email" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Подписаться</button>
+          <span class="form-note"
+            >Только цитаты. Отписаться можно в любой момент.</span
+          >
+        </form>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-logo">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path
+              d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+            />
+          </svg>
+          © 2025 Daily Quotes
+        </div>
+        <div class="footer-tagline">Для тех, кто читает между строк.</div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
