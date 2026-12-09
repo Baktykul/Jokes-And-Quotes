@@ -4,8 +4,8 @@
 
 ## 🔗 Полезные ссылки
 
-- 🌐 **Ссылка на сам сайт:** [file:///Users/mak/Desktop/Новая%20папка%2010/index.html#humor](#)
-- 📊 **Презентация (Google Диск):** [https://docs.google.com/presentation/d/1mvWJ26Q2defKlel7vxLN2Pssl6exuMoH/edit?usp=sharing&ouid=106434467013095606439&rtpof=true&sd=true](#)
+- 🌐 **Ссылка на сам сайт:** [file:///Users/mak/Desktop/Новая%20папка%2010/index.html#humor](file:///Users/mak/Desktop/Новая%20папка%2010/index.html#humor)
+- 📊 **Презентация (Google Диск):** [https://docs.google.com/presentation/d/1mvWJ26Q2defKlel7vxLN2Pssl6exuMoH/edit?usp=sharing&ouid=106434467013095606439&rtpof=true&sd=true](https://docs.google.com/presentation/d/1mvWJ26Q2defKlel7vxLN2Pssl6exuMoH/edit?usp=sharing&ouid=106434467013095606439&rtpof=true&sd=true)
 - 🎨 **Макет в Figma:** [https://www.figma.com/design/xq5RP0XqeXkf1yWu0t6j0Y/Jokes-and-Q.?node-id=0-1&t=18Jxoj6HMv8muXcL-1](https://www.figma.com/design/xq5RP0XqeXkf1yWu0t6j0Y/Jokes-and-Q.?node-id=0-1&t=MrRqfdZ3jmFReKTt-1)
 
 ## ✨ Основные функции
