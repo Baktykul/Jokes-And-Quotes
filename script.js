@@ -186,3 +186,19 @@ function handleSubscribe(e) {
 document.addEventListener("DOMContentLoaded", () => {
   renderQuotes("all");
 });
+// Работа мобильного меню
+document.addEventListener("DOMContentLoaded", () => {
+  const menuBtn = document.querySelector(".mobile-menu-btn");
+  const nav = document.getElementById("mobileNav");
+
+  menuBtn.addEventListener("click", () => {
+    nav.classList.toggle("active");
+  });
+
+  // Закрытие меню после нажатия на ссылку
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("active");
+    });
+  });
+});
